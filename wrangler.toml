@@ -1,16 +1,9 @@
 name = "alahlymomkn-ums"
-main = "src/worker.js"
+main = "worker.js"
 compatibility_date = "2026-12-14"
 workers_dev = true
 
 [assets]
-directory = "./public"
+directory = "."
 binding = "ASSETS"
 run_worker_first = true
-
-# The existing Cloudflare D1 database binding must be configured with the
-# actual database UUID before database-dependent APIs are enabled.
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "alahlymomkn-uat-db"
-# database_id = "YOUR_REAL_D1_UUID"
