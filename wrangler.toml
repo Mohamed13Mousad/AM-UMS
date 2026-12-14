@@ -4,6 +4,14 @@ compatibility_date = "2026-12-14"
 workers_dev = true
 
 [assets]
-directory = "."
+directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "alahlymomkn-uat-db"
+database_id = "3422974f-4ad6-4590-921f-2a6e73a88ee7"
+
+[observability]
+enabled = true
