@@ -77,10 +77,33 @@ window.renderReleaseNotes=function(){
 };
 window.initReleaseNotes=function(){
  $('releaseSearch')?.addEventListener('input',renderReleaseNotes);
+ const isLocal=window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1';
+ const cached=releases();
+ const status=$('releaseSyncStatus');
+ if(status){
+  status.textContent=cached.length
+   ? `${cached.length} cached release${cached.length===1?'':'s'} available`
+   : (isLocal?'No cached releases. Connect Confluence to sync.':'Confluence sync requires the local UAT backend.');
+ }
  $('releaseSync')?.addEventListener('click',async()=>{
-  $('releaseSyncStatus').textContent='Syncing...';
-  try{const r=await fetch('/api/confluence/sync',{method:'POST'});const data=await r.json();if(!r.ok||!data.success)throw Error(data.message||'Sync failed');localStorage.setItem(RELEASE_KEY,JSON.stringify(data));renderReleaseNotes();renderSummaryReports();$('releaseSyncStatus').textContent=`Synced ${data.releases.length} releases`;}
-  catch(e){$('releaseSyncStatus').textContent='Offline cache retained: '+e.message;}
+  if(!isLocal){
+   if(status) status.textContent='Confluence sync is unavailable in Offline (Local Mode). Run the local backend and configure Confluence credentials.';
+   return;
+  }
+  if(status) status.textContent='Syncing...';
+  try{
+   const r=await fetch('/api/confluence/sync',{method:'POST',headers:{'Accept':'application/json'}});
+   const contentType=r.headers.get('content-type')||'';
+   if(!contentType.includes('application/json'))throw Error('The local UAT backend is unavailable');
+   const data=await r.json();
+   if(!r.ok||!data.success)throw Error(data.message||'Sync failed');
+   localStorage.setItem(RELEASE_KEY,JSON.stringify(data));renderReleaseNotes();renderSummaryReports();
+   if(status) status.textContent=`Synced ${data.releases.length} releases`;
+  }catch(e){
+   if(status) status.textContent=cached.length
+    ? `Offline cache retained. ${e.message}`
+    : `Sync unavailable: ${e.message}`;
+  }
  });
 };
 })();

@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import re
+import urllib.error
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
@@ -9,6 +10,22 @@ from pathlib import Path
 
 BASE='https://momkn.atlassian.net'
 CACHE=Path(__file__).resolve().parent.parent.parent / '.uat_private' / 'confluence_cache.json'
+ENV_FILE=Path(__file__).resolve().parent.parent / '.env'
+
+def load_local_env():
+    try:
+        for line in ENV_FILE.read_text(encoding='utf8').splitlines():
+            line=line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key,value=line.split('=',1)
+            key=key.strip()
+            value=value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key]=value
+    except OSError:
+        pass
+
 class Text(HTMLParser):
     def __init__(self):
         super().__init__();self.parts=[]
@@ -20,13 +37,21 @@ def request(path, params=None, auth=None):
     url=BASE+path+('?' + urlencode(params) if params else '')
     headers={'Accept':'application/json'}
     if auth:headers['Authorization']='Basic '+auth
-    with urlopen(Request(url,headers=headers),timeout=25) as response:return json.load(response)
+    try:
+        with urlopen(Request(url,headers=headers),timeout=25) as response:return json.load(response)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f'Confluence returned HTTP {exc.code}') from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError('Could not connect to Confluence') from exc
+    except TimeoutError as exc:
+        raise RuntimeError('Confluence connection timed out') from exc
 
 def releases_cache():
     try:return json.loads(CACHE.read_text(encoding='utf8'))
     except (OSError,ValueError):return {'success':True,'releases':[],'lastSync':None}
 
 def sync_releases():
+    load_local_env()
     email=os.getenv('CONFLUENCE_EMAIL','');token=os.getenv('CONFLUENCE_API_TOKEN','')
     if not email or not token:raise RuntimeError('Confluence credentials not configured in .env')
     auth=base64.b64encode((email+':'+token).encode()).decode()
