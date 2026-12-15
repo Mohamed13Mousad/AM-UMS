@@ -40,7 +40,7 @@ function initAuth() {
       if (emailInput) emailInput.value = email;
       if (pwInput) pwInput.value = password;
       const remBox = document.getElementById('rememberMe');
-      const remember = remBox ? remBox.checked : true;
+      const remember = remBox ? remBox.checked : false;
       attemptLogin(email, password, remember);
     });
   };
@@ -83,6 +83,7 @@ function initAuth() {
           addAuditEntry('LOGIN', 'Session', `User ${currentUser()?.name || 'Unknown'} logged out`);
         } catch (e) {}
         sessionStorage.removeItem('aam_session');
+        localStorage.removeItem('aam_remember');
         document.getElementById('appShell')?.classList.add('hidden');
         document.getElementById('loginPage')?.classList.remove('hidden');
 
@@ -122,23 +123,26 @@ function fillSavedCredentials() {
   const emailInput = document.getElementById('loginEmail');
   const pwInput = document.getElementById('loginPassword');
   const remBox = document.getElementById('rememberMe');
-  if (remBox) remBox.checked = true;
+  if (emailInput) emailInput.value = '';
+  if (pwInput) pwInput.value = '';
+  if (remBox) remBox.checked = false;
 
   const remembered = localStorage.getItem('aam_remember');
   if (remembered) {
     try {
       const { email, password } = JSON.parse(remembered);
+      if (email === 'mohamed.mousad@AlAhlyMomkn.com') {
+        localStorage.removeItem('aam_remember');
+        return;
+      }
       if (emailInput && email) emailInput.value = email;
       if (pwInput && password) pwInput.value = password;
+      if (remBox) remBox.checked = true;
       return;
     } catch (e) {
       console.warn('Could not restore remembered login:', e);
     }
   }
-
-  // Default pre-fill for super admin so the user never has to re-type it
-  if (emailInput && !emailInput.value) emailInput.value = 'mohamed.mousad@AlAhlyMomkn.com';
-  if (pwInput && !pwInput.value) pwInput.value = 'Admin@123';
 }
 
 function openForgotPasswordModal() {
@@ -157,7 +161,7 @@ function openForgotPasswordModal() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;padding-bottom:0.6rem;border-bottom:1px dashed var(--border);">
           <div>
             <strong style="color:var(--primary);"><i class="fas fa-crown"></i> ${isArabic ? 'المسؤول العام (Super Admin)' : 'Super Admin'}</strong>
-            <div style="font-size:0.8rem;color:var(--text-muted);">mohamed.mousad@AlAhlyMomkn.com | super | admin</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">super@alahly.com | super | admin</div>
           </div>
           <span style="font-family:monospace;font-weight:700;color:var(--text);">Admin@123</span>
         </div>
@@ -199,9 +203,9 @@ function quickFillSuperAdmin() {
   closeModal();
   const emailInput = document.getElementById('loginEmail');
   const pwInput = document.getElementById('loginPassword');
-  if (emailInput) emailInput.value = 'mohamed.mousad@AlAhlyMomkn.com';
+  if (emailInput) emailInput.value = 'super@alahly.com';
   if (pwInput) pwInput.value = 'Admin@123';
-  attemptLogin('mohamed.mousad@AlAhlyMomkn.com', 'Admin@123', true);
+  attemptLogin('super@alahly.com', 'Admin@123', false);
 }
 
 function attemptLogin(rawIdentifier, rawPassword, remember) {
@@ -272,8 +276,8 @@ function attemptLogin(rawIdentifier, rawPassword, remember) {
 
       if (!user) {
         showLoginError(isArabic 
-          ? 'بيانات تسجيل الدخول غير صحيحة. يمكنك تجربة <b>mohamed.mousad@AlAhlyMomkn.com</b> / كلمة المرور: <b>Admin@123</b>' 
-          : 'Invalid username/email or password. Try <b>mohamed.mousad@AlAhlyMomkn.com</b> / <b>Admin@123</b>');
+          ? 'اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة.'
+          : 'Invalid username, email address, or password.');
 
         try {
           addAuditEntry('LOGIN', 'Session', `Failed login attempt for: ${cleanId}`);

@@ -165,7 +165,7 @@ function seedBugs(testCases) {
 
 function seedUsers() {
  return [
- {id:'user-super',name:'Mohamed Mousad',email:'mohamed.mousad@AlAhlyMomkn.com',password:'Admin@123',role:'role-super',department:'QA Engineering',status:'Active',avatar:'MM',createdAt:new Date().toISOString(),lastLogin:''},
+ {id:'user-super',name:'Super Admin',email:'super@alahly.com',password:'Admin@123',role:'role-super',department:'QA Engineering',status:'Active',avatar:'SA',createdAt:new Date().toISOString(),lastLogin:''},
  {id:'user-khairy',name:'Mohamed Khairy',email:'mohamed.khairy@AlAhlyMomkn.com',password:'123456',role:'role-pmo',department:'PMO',status:'Active',avatar:'MK',createdAt:new Date().toISOString(),lastLogin:''}
  ];
 }
@@ -210,7 +210,7 @@ function initDB() {
           saveDB();
         } else {
           // Guarantee super admin exists and is Active with default password
-          let superUser = DB.users.find(u => u.id === 'user-super' || u.email === 'mohamed.mousad@AlAhlyMomkn.com');
+          let superUser = DB.users.find(u => u.id === 'user-super' || u.email === 'super@alahly.com');
           if (!superUser) {
             DB.users.unshift(seedUsers()[0]);
             saveDB();
