@@ -131,10 +131,6 @@ function fillSavedCredentials() {
   if (remembered) {
     try {
       const { email, password } = JSON.parse(remembered);
-      if (email === 'mohamed.mousad@AlAhlyMomkn.com') {
-        localStorage.removeItem('aam_remember');
-        return;
-      }
       if (emailInput && email) emailInput.value = email;
       if (pwInput && password) pwInput.value = password;
       if (remBox) remBox.checked = true;
@@ -161,7 +157,7 @@ function openForgotPasswordModal() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;padding-bottom:0.6rem;border-bottom:1px dashed var(--border);">
           <div>
             <strong style="color:var(--primary);"><i class="fas fa-crown"></i> ${isArabic ? 'المسؤول العام (Super Admin)' : 'Super Admin'}</strong>
-            <div style="font-size:0.8rem;color:var(--text-muted);">super@alahly.com | super | admin</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">mohamed.mousad@AlAhlyMomkn.com | super | admin</div>
           </div>
           <span style="font-family:monospace;font-weight:700;color:var(--text);">Admin@123</span>
         </div>
@@ -203,9 +199,9 @@ function quickFillSuperAdmin() {
   closeModal();
   const emailInput = document.getElementById('loginEmail');
   const pwInput = document.getElementById('loginPassword');
-  if (emailInput) emailInput.value = 'super@alahly.com';
+  if (emailInput) emailInput.value = 'mohamed.mousad@AlAhlyMomkn.com';
   if (pwInput) pwInput.value = 'Admin@123';
-  attemptLogin('super@alahly.com', 'Admin@123', false);
+  attemptLogin('mohamed.mousad@AlAhlyMomkn.com', 'Admin@123', false);
 }
 
 function attemptLogin(rawIdentifier, rawPassword, remember) {

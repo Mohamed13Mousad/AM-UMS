@@ -51,7 +51,7 @@ const translations = {
     'login.title': 'UAT Management System',
     'login.subtitle': 'User Acceptance Testing Platform',
     'login.usernameLabel': 'Username or Email Address',
-    'login.usernamePlaceholder': 'super, admin, or super@alahly.com',
+    'login.usernamePlaceholder': 'super, admin, or mohamed.mousad@AlAhlyMomkn.com',
     'login.passwordLabel': 'Password',
     'login.rememberMe': 'Remember me & save password',
     'login.forgotPassword': 'Forgot password?',
@@ -60,7 +60,7 @@ const translations = {
     'login.superAdmin': 'Super Admin',
     'login.qaLead': 'QA Lead',
     'login.qaTester': 'QA Tester',
-    'login.credentialsHint': 'Username: <b>super</b> or <b>super@alahly.com</b> | Pass: <b>Admin@123</b>',
+    'login.credentialsHint': 'Username: <b>super</b> or <b>mohamed.mousad@AlAhlyMomkn.com</b> | Pass: <b>Admin@123</b>',
 
     // Dashboard Stats & Cards
     'dash.totalTestCases': 'Total Test Cases',
@@ -360,7 +360,7 @@ const translations = {
     'login.title': 'نظام إدارة اختبارات UAT',
     'login.subtitle': 'منصة اختبار قبول المستخدم – الأهلي ممكن',
     'login.usernameLabel': 'اسم المستخدم أو البريد الإلكتروني',
-    'login.usernamePlaceholder': 'super أو admin أو super@alahly.com',
+    'login.usernamePlaceholder': 'super أو admin أو mohamed.mousad@AlAhlyMomkn.com',
     'login.passwordLabel': 'كلمة المرور',
     'login.rememberMe': 'تذكرني وحفظ كلمة المرور',
     'login.forgotPassword': 'نسيت كلمة المرور؟',
@@ -369,7 +369,7 @@ const translations = {
     'login.superAdmin': 'المسؤول العام (Super Admin)',
     'login.qaLead': 'قائد فريق الجودة (QA Lead)',
     'login.qaTester': 'مختبر جودة (QA Tester)',
-    'login.credentialsHint': 'المستخدم: <b>super</b> أو <b>super@alahly.com</b> | كلمة المرور: <b>Admin@123</b>',
+    'login.credentialsHint': 'المستخدم: <b>super</b> أو <b>mohamed.mousad@AlAhlyMomkn.com</b> | كلمة المرور: <b>Admin@123</b>',
 
     // Dashboard Stats & Cards
     'dash.totalTestCases': 'إجمالي حالات الاختبار',

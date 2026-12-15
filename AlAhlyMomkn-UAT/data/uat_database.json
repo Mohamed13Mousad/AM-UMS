@@ -119,14 +119,14 @@
     {
       "id": "user-super",
       "createdAt": "2026-11-24T10:35:02.3607733+02:00",
-      "avatar": "SA",
+      "avatar": "MM",
       "password": "Admin@123",
       "role": "role-super",
-      "name": "Super Admin",
+      "name": "Mohamed Mousad",
       "status": "Active",
       "department": "QA Engineering",
       "lastLogin": "2026-11-24T10:35:02.3607733+02:00",
-      "email": "super@alahly.com"
+      "email": "mohamed.mousad@AlAhlyMomkn.com"
     },
     {
       "id": "user-khairy",
