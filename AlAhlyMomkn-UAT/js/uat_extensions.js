@@ -540,16 +540,12 @@ async function syncConfluenceWithAuth(auth) {
 }
 
 function openConfluenceConsentPopup() {
-  const u = activeUser();
   const lang = typeof getCurrentLanguage === 'function' ? getCurrentLanguage() : 'en';
   const isAr = lang === 'ar';
   const statusEl = $('releaseSyncStatus');
 
   const params = new URLSearchParams({
     lang,
-    userId: u?.id || '',
-    userName: u?.name || '',
-    userEmail: u?.email || '',
   });
 
   const width = 540;

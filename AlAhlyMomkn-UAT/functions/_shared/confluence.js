@@ -335,9 +335,6 @@ export function handleOAuthStart(request, env) {
   const reqUrl = new URL(request.url);
   if (!isOAuthConfigured(env)) {
     const consentUrl = new URL('/confluence-consent.html', reqUrl.origin);
-    for (const [k, v] of reqUrl.searchParams.entries()) {
-      consentUrl.searchParams.set(k, v);
-    }
     return Response.redirect(consentUrl.toString(), 302);
   }
 

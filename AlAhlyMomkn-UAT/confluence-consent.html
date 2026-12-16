@@ -412,17 +412,12 @@
         document.getElementById('lblApprove').textContent = 'موافقة ومشاركة البيانات';
       }
 
-      const uatName = params.get('userName') || '';
-      const uatEmail = params.get('userEmail') || '';
       const siteUrl = params.get('siteUrl') || 'https://momkn.atlassian.net';
       try {
         document.getElementById('siteHost').textContent = new URL(siteUrl).host;
       } catch {}
 
-      document.getElementById('uatUserValue').textContent = uatName || uatEmail || (isAr ? 'المستخدم الحالي' : 'Current User');
-      if (uatEmail) {
-        document.getElementById('cfEmail').value = uatEmail;
-      }
+      document.getElementById('uatUserValue').textContent = isAr ? 'المستخدم الحالي' : 'Current User';
 
       const alertBox = document.getElementById('alertBox');
       function showAlert(msg, type) {
