@@ -1,5 +1,27 @@
 # Al Ahly Momkn — UAT Management System
 
+## ☁️ Cloudflare deployment
+
+The application and Confluence API routes run as a Cloudflare Worker configured by `wrangler.jsonc`.
+
+Required GitHub Actions secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+The deploy workflow runs on every push to `main` and also supports manual dispatch. Before the first OAuth test, configure the Worker secrets:
+
+```powershell
+npx wrangler secret put ATLASSIAN_CLIENT_ID
+npx wrangler secret put ATLASSIAN_CLIENT_SECRET
+```
+
+The deployed Worker must expose `https://<worker-subdomain>/api/health` successfully. In Atlassian OAuth, register:
+
+```text
+https://<your-workers-or-custom-domain>/api/confluence/oauth/callback
+```
+
 A complete, browser-based **User Acceptance Testing** platform for the Al Ahly Momkn fintech team.
 
 ## 🚀 Quick Start
