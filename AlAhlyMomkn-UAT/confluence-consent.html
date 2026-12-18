@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM-UMS — Continue with Atlassian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #15171A;
+      --surface: #232528;
+      --surface-hover: #2B2E33;
+      --surface-border: rgba(255, 255, 255, 0.07);
+      --input-bg: #1C1E22;
+      --input-border: #34373D;
+      --text: #F3F4F6;
+      --text-muted: #A1A6AE;
+      --text-subtle: #767B84;
+      --primary: #0866FF;
+      --primary-hover: #0055E0;
+      --secondary-btn: #2B2D31;
+      --secondary-btn-hover: #36393F;
+      --danger: #F87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --success: #34D399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px 28px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .icon-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-circle-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.96);
+    }
+
+    [dir="rtl"] .back-arrow-icon {
+      transform: scaleX(-1);
+    }
+
+    .top-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .lang-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--surface-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-pill:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 10px 0 24px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Meta-style account card */
+    .account-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .account-brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .account-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .account-primary {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.35;
+    }
+
+    .account-secondary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1D4ED8 0%, #0866FF 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2.5px solid var(--surface);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    [dir="rtl"] .avatar-badge {
+      right: auto;
+      left: -2px;
+    }
+
+    /* Pill buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pill-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 9999px;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .pill-btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .pill-btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .pill-btn-secondary {
+      background: var(--secondary-btn);
+      color: #E4E6EB;
+    }
+
+    .pill-btn-secondary:hover:not(:disabled) {
+      background: var(--secondary-btn-hover);
+    }
+
+    /* Form view */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .dark-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dark-input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .dark-input:focus {
+      border-color: var(--primary);
+      background: #202328;
+    }
+
+    .dark-input.with-toggle {
+      padding-right: 42px;
+    }
+
+    [dir="rtl"] .dark-input.with-toggle {
+      padding-right: 14px;
+      padding-left: 42px;
+    }
+
+    .toggle-token-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .toggle-token-btn:hover {
+      color: var(--text);
+    }
+
+    [dir="rtl"] .toggle-token-btn {
+      right: auto;
+      left: 10px;
+    }
+
+    .field-helper {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+    }
+
+    .field-helper a {
+      color: #5C9DFF;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-helper a:hover {
+      text-decoration: underline;
+    }
+
+    .remember-check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .alert-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .alert-banner.error {
+      display: flex;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .alert-banner.success {
+      display: flex;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .oauth-alt-link {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .oauth-alt-link button {
+      background: none;
+      border: none;
+      color: #5C9DFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .oauth-alt-link button:hover {
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="container">
+      <div class="top-bar">
+        <button type="button" class="icon-circle-btn" id="topBackBtn" aria-label="Back">
+          <i class="fas fa-arrow-left back-arrow-icon"></i>
+        </button>
+        <div class="top-meta-actions">
+          <span class="site-chip">
+            <i class="fas fa-globe" style="font-size: 11px;"></i>
+            <span id="siteHost">momkn.atlassian.net</span>
+          </span>
+          <button type="button" class="lang-pill" id="langSwitchBtn">العربية</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: Meta / Facebook-style Account Continuation -->
+      <section id="stepPicker">
+        <h1 class="hero-title" id="pickerTitle">Continue with your Atlassian account</h1>
+        <p class="hero-subtitle" id="pickerSubtitle">
+          Connect your Atlassian account to sync Release Notes from Confluence to AM-UMS.
+        </p>
+
+        <div class="account-card" id="accountCard">
+          <div class="account-brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M5.4 22.8C4.8 23.8 5.2 25 6.2 25.5L13.6 29C14.5 29.4 15.6 29 16.1 28.1C17.6 25.5 18.8 23 20 20.6C20.5 19.7 20.1 18.6 19.1 18.2L11.7 14.7C10.8 14.3 9.7 14.7 9.2 15.6C7.9 18.1 6.7 20.5 5.4 22.8Z" fill="#2684FF"/>
+              <path d="M26.6 9.2C27.2 8.2 26.8 7 25.8 6.5L18.4 3C17.5 2.6 16.4 3 15.9 3.9C14.4 6.5 13.2 9 12 11.4C11.5 12.3 11.9 13.4 12.9 13.8L20.3 17.3C21.2 17.7 22.3 17.3 22.8 16.4C24.1 13.9 25.3 11.5 26.6 9.2Z" fill="#0052CC"/>
+            </svg>
+          </div>
+          <div class="account-info">
+            <div class="account-primary" id="cardPrimary">momkn.atlassian.net</div>
+            <div class="account-secondary" id="cardSecondary">AM-UMS • Release Notes Sync</div>
+          </div>
+          <div class="avatar-wrap">
+            <div class="avatar-circle" id="avatarCircle">AM</div>
+            <span class="avatar-badge" title="AM-UMS">
+              <i class="fab fa-confluence"></i>
+            </span>
+          </div>
+        </div>
+
+        <div id="pickerAlert" class="alert-banner" role="alert"></div>
+
+        <div class="btn-stack">
+          <button type="button" class="pill-btn pill-btn-primary" id="continueBtn">
+            <span id="continueBtnLabel">Continue</span>
+          </button>
+          <button type="button" class="pill-btn pill-btn-secondary" id="anotherAccountBtn">
+            <span id="anotherAccountLabel">Log in to another account</span>
+          </button>
+        </div>
+
+        <div id="standaloneDoneWrap" class="btn-stack hidden" style="margin-top: 12px;">
+          <a href="/" class="pill-btn pill-btn-secondary" style="text-decoration: none;" id="backToPortalLink">
+            Return to AM-UMS
+          </a>
+        </div>
+      </section>
+
+      <!-- STEP 2: Clean Dark Sign-In -->
+      <section id="stepLogin" class="hidden">
+        <h1 class="hero-title" id="loginTitle">Sign in to Atlassian</h1>
+        <p class="hero-subtitle" id="loginSubtitle">
+          Enter your Atlassian email and password to sync Release Notes.
+        </p>
+
+        <form id="consentForm" novalidate>
+          <div class="form-fields">
+            <div class="field-group">
+              <label for="cfEmail" id="lblEmail">Atlassian Email</label>
+              <input
+                type="email"
+                id="cfEmail"
+                class="dark-input"
+                placeholder="name@alahlymomkn.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="cfToken" id="lblToken">Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="cfToken"
+                  class="dark-input with-toggle"
+                  placeholder="••••••••"
+                  required
+                  autocomplete="current-password"
+                />
+                <button type="button" class="toggle-token-btn" id="toggleTokenBtn" aria-label="Show password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+              <div class="field-helper">
+                <span id="tokenHint">Isolated to your own AM-UMS account.</span>
+              </div>
+            </div>
+
+            <label class="remember-check">
+              <input type="checkbox" id="cfRemember" checked />
+              <span id="lblRemember">Keep me signed in on this browser</span>
+            </label>
+          </div>
+
+          <div id="loginAlert" class="alert-banner" role="alert"></div>
+
+          <div class="btn-stack">
+            <button type="submit" class="pill-btn pill-btn-primary" id="approveBtn">
+              <span id="lblApprove">Continue</span>
+            </button>
+            <button type="button" class="pill-btn pill-btn-secondary" id="denyBtn">
+              <span id="lblDeny">Cancel</span>
+            </button>
+          </div>
+
+          <div id="oauthAltWrap" class="oauth-alt-link hidden">
+            <button type="button" id="oauthAltBtn">Sign in with Atlassian OAuth instead</button>
+          </div>
+        </form>
+      </section>
+
+      <p class="footer-note" id="footerNote">
+        Read-only access to Confluence Release Notes (Space PH) • Never shared with other users
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let lang = params.get('lang') || localStorage.getItem('portal_language') || 'en';
+      if (lang !== 'ar') lang = 'en';
+
+      let siteUrl = params.get('siteUrl') || 'https://momkn.atlassian.net';
+      let siteHost = 'momkn.atlassian.net';
+      let spaceKey = 'PH';
+      let oauthConfigured = false;
+      let currentView = 'picker';
+
+      const oauthConfigPromise = fetch('/api/confluence/oauth/config', { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(cfg => {
+          if (!cfg) return null;
+          oauthConfigured = Boolean(cfg.oauthConfigured);
+          if (cfg.siteUrl) {
+            siteUrl = cfg.siteUrl;
+            try { siteHost = new URL(siteUrl).host; } catch {}
+          }
+          if (cfg.spaceKey) spaceKey = cfg.spaceKey;
+          return cfg;
+        })
+        .catch(() => null);
+
+      function getInitials(nameOrEmail) {
+        const clean = String(nameOrEmail || '').trim();
+        if (!clean) return 'AM';
+        if (clean.includes('@')) {
+          const local = clean.split('@')[0].replace(/[._-]+/g, ' ').trim();
+          const parts = local.split(/\s+/).filter(Boolean);
+          if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+          return local.slice(0, 2).toUpperCase() || 'AM';
+        }
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+        return clean.slice(0, 2).toUpperCase();
+      }
+
+      function readSavedContext() {
+        let portalUser = {
+          id: params.get('uid') || '',
+          name: params.get('name') || '',
+          email: params.get('email') || '',
+        };
+
+        try {
+          if (!portalUser.id) {
+            const sessUid = sessionStorage.getItem('aam_current_user') || localStorage.getItem('aam_current_user') || '';
+            if (sessUid) portalUser.id = sessUid;
+          }
+          const dbRaw = localStorage.getItem('aam_uat_db');
+          if (dbRaw) {
+            const db = JSON.parse(dbRaw);
+            const users = Array.isArray(db?.users) ? db.users : [];
+            const matched = (portalUser.id && users.find(u => String(u.id) === String(portalUser.id))) || users[0];
+            if (matched) {
+              portalUser.id = portalUser.id || matched.id || '';
+              portalUser.name = portalUser.name || matched.name || '';
+              portalUser.email = portalUser.email || matched.email || '';
+            }
+          }
+        } catch {}
+
+        let savedAuth = null;
+        const candidateKeys = [];
+        if (portalUser.id) candidateKeys.push(`aam_confluence_auth_v1:${portalUser.id}`);
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('aam_confluence_auth_v1:')) candidateKeys.push(k);
+        }
+
+        for (const key of candidateKeys) {
+          for (const store of [sessionStorage, localStorage]) {
+            try {
+              const raw = store.getItem(key);
+              if (!raw) continue;
+              const parsed = JSON.parse(raw);
+              if (parsed && (parsed.accessToken || (parsed.email && parsed.apiToken))) {
+                savedAuth = parsed;
+                break;
+              }
+            } catch {}
+          }
+          if (savedAuth) break;
+        }
+
+        return { portalUser, savedAuth };
+      }
+
+      const ctx = readSavedContext();
+
+      try {
+        siteHost = new URL(savedHostUrl()).host;
+      } catch {}
+
+      function savedHostUrl() {
+        return (ctx.savedAuth && ctx.savedAuth.siteUrl) || siteUrl;
+      }
+
+      function showBanner(el, msg, type) {
+        if (!msg) {
+          el.className = 'alert-banner';
+          el.innerHTML = '';
+          return;
+        }
+        el.className = 'alert-banner ' + type;
+        const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+        el.innerHTML = `<i class="fas ${icon}" style="margin-top:2px;"></i><span></span>`;
+        el.querySelector('span').textContent = msg;
+      }
+
+      function renderCard() {
+        const auth = ctx.savedAuth;
+        const user = ctx.portalUser;
+        const avatarEl = document.getElementById('avatarCircle');
+
+        const displayEmail =
+          auth?.account?.email ||
+          auth?.email ||
+          user.email ||
+          siteHost;
+
+        const displayName =
+          auth?.account?.displayName ||
+          user.name ||
+          (lang === 'ar' ? 'مساحة عمل Confluence' : 'Confluence Workspace');
+
+        document.getElementById('cardPrimary').textContent = displayEmail;
+        document.getElementById('cardSecondary').textContent =
+          displayName !== displayEmail ? `${displayName} • ${siteHost}` : siteHost;
+
+        const pic = auth?.account?.profilePicture || '';
+        if (pic) {
+          avatarEl.innerHTML = '';
+          const img = document.createElement('img');
+          img.src = pic;
+          img.alt = displayName;
+          img.onerror = function () {
+            avatarEl.textContent = getInitials(displayName || displayEmail);
+          };
+          avatarEl.appendChild(img);
+        } else {
+          avatarEl.textContent = getInitials(displayName || displayEmail);
+        }
+      }
+
+      function applyTexts() {
+        const isAr = lang === 'ar';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.getElementById('siteHost').textContent = siteHost;
+        document.getElementById('langSwitchBtn').textContent = isAr ? 'English' : 'العربية';
+
+        const hasSaved = Boolean(ctx.savedAuth);
+
+        if (isAr) {
+          document.title = 'AM-UMS — المتابعة بحساب Atlassian';
+          document.getElementById('pickerTitle').textContent = 'المتابعة باستخدام حساب Atlassian';
+          document.getElementById('pickerSubtitle').textContent = hasSaved
+            ? `وجدنا حساباً مرتبطاً بجلستك السابقة على ${siteHost}. تابع لمزامنة ملاحظات الإصدار مع AM-UMS.`
+            : `اربط حسابك في Atlassian لمزامنة ملاحظات الإصدار من ${siteHost} إلى نظام AM-UMS.`;
+
+          document.getElementById('continueBtnLabel').textContent = hasSaved
+            ? 'متابعة'
+            : (oauthConfigured ? 'المتابعة عبر Atlassian' : 'متابعة');
+          document.getElementById('anotherAccountLabel').textContent = 'تسجيل الدخول بحساب آخر';
+          document.getElementById('backToPortalLink').textContent = 'العودة إلى AM-UMS';
+
+          document.getElementById('loginTitle').textContent = 'تسجيل الدخول إلى Atlassian';
+          document.getElementById('loginSubtitle').textContent =
+            `أدخل بريدك الإلكتروني في Atlassian وكلمة المرور للمزامنة من ${siteHost}.`;
+          document.getElementById('lblEmail').textContent = 'البريد الإلكتروني في Atlassian';
+          document.getElementById('lblToken').textContent = 'كلمة المرور';
+          document.getElementById('tokenHint').textContent = 'يُحفظ لحسابك الشخصي في AM-UMS فقط.';
+          document.getElementById('lblRemember').textContent = 'تذكر هذا الحساب على هذا المتصفح';
+          document.getElementById('lblApprove').textContent = 'متابعة ومزامنة';
+          document.getElementById('lblDeny').textContent = 'إلغاء';
+          document.getElementById('oauthAltBtn').textContent = 'أو المتابعة عبر Atlassian OAuth';
+          document.getElementById('footerNote').textContent =
+            `صلاحية قراءة فقط لملاحظات الإصدار (مساحة ${spaceKey}) • مخصص لحسابك فقط`;
+        } else {
+          document.title = 'AM-UMS — Continue with Atlassian';
+          document.getElementById('pickerTitle').textContent = 'Continue with your Atlassian account';
+          document.getElementById('pickerSubtitle').textContent = hasSaved
+            ? `We found an account from your recent Confluence session on ${siteHost}. Continue to sync Release Notes.`
+            : `Connect your Atlassian account to sync Release Notes from ${siteHost} with AM-UMS.`;
+
+          document.getElementById('continueBtnLabel').textContent = hasSaved
+            ? 'Continue'
+            : (oauthConfigured ? 'Continue with Atlassian' : 'Continue');
+          document.getElementById('anotherAccountLabel').textContent = 'Log in to another account';
+          document.getElementById('backToPortalLink').textContent = 'Return to AM-UMS';
+
+          document.getElementById('loginTitle').textContent = 'Sign in to Atlassian';
+          document.getElementById('loginSubtitle').textContent =
+            `Enter your Atlassian email and password to sync Release Notes from ${siteHost}.`;
+          document.getElementById('lblEmail').textContent = 'Atlassian Email';
+          document.getElementById('lblToken').textContent = 'Password';
+          document.getElementById('tokenHint').textContent = 'Isolated to your own AM-UMS account.';
+          document.getElementById('lblRemember').textContent = 'Keep me signed in on this browser';
+          document.getElementById('lblApprove').textContent = 'Continue & Sync';
+          document.getElementById('lblDeny').textContent = 'Cancel';
+          document.getElementById('oauthAltBtn').textContent = 'Sign in with Atlassian OAuth instead';
+          document.getElementById('footerNote').textContent =
+            `Read-only access to Release Notes (Space ${spaceKey}) • Never shared with other users`;
+        }
+
+        document.getElementById('oauthAltWrap').classList.toggle('hidden', !oauthConfigured);
+        renderCard();
+      }
+
+      function switchView(view, prefillEmail) {
+        currentView = view;
+        document.getElementById('stepPicker').classList.toggle('hidden', view !== 'picker');
+        document.getElementById('stepLogin').classList.toggle('hidden', view !== 'login');
+        showBanner(document.getElementById('pickerAlert'), '');
+        showBanner(document.getElementById('loginAlert'), '');
+
+        if (view === 'login') {
+          const emailInput = document.getElementById('cfEmail');
+          const tokenInput = document.getElementById('cfToken');
+          if (typeof prefillEmail === 'string') {
+            emailInput.value = prefillEmail;
+          }
+          tokenInput.value = '';
+          setTimeout(() => {
+            if (!emailInput.value) emailInput.focus();
+            else tokenInput.focus();
+          }, 50);
+        }
+      }
+
+      function notifyOpenerAndFinish(payload) {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(payload, window.location.origin);
+          setTimeout(() => window.close(), 320);
+          return true;
+        }
+        if (payload.approved && ctx.portalUser.id) {
+          try {
+            const key = `aam_confluence_auth_v1:${ctx.portalUser.id}`;
+            const stored = JSON.stringify({
+              mode: payload.mode || 'token',
+              email: payload.email || '',
+              apiToken: payload.apiToken || '',
+              accessToken: payload.accessToken || '',
+              cloudId: payload.cloudId || '',
+              siteUrl,
+              account: payload.account || {},
+              remember: Boolean(payload.remember),
+              connectedAt: new Date().toISOString(),
+            });
+            sessionStorage.setItem(key, stored);
+            if (payload.remember) localStorage.setItem(key, stored);
+          } catch {}
+        }
+        document.getElementById('standaloneDoneWrap').classList.remove('hidden');
+        return false;
+      }
+
+      async function verifyCredentials(payload) {
+        const res = await fetch('/api/confluence/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(
+            data.message ||
+              (lang === 'ar'
+                ? 'تعذر التحقق من حساب Atlassian.'
+                : 'Could not verify your Atlassian account.')
+          );
+        }
+        return data;
+      }
+
+      function setButtonBusy(btn, labelEl, busy, busyText, idleText) {
+        btn.disabled = busy;
+        const existingSpinner = btn.querySelector('.spinner');
+        if (existingSpinner) existingSpinner.remove();
+        if (busy) {
+          const sp = document.createElement('span');
+          sp.className = 'spinner';
+          btn.prepend(sp);
+          labelEl.textContent = busyText;
+        } else {
+          labelEl.textContent = idleText;
+        }
+      }
+
+      function launchOAuthFlow() {
+        const target = new URL('/api/confluence/oauth/start', window.location.origin);
+        target.searchParams.set('lang', lang);
+        target.searchParams.set('direct', '1');
+        window.location.href = target.toString();
+      }
+
+      document.getElementById('langSwitchBtn').addEventListener('click', () => {
+        lang = lang === 'ar' ? 'en' : 'ar';
+        applyTexts();
+      });
+
+      document.getElementById('topBackBtn').addEventListener('click', () => {
+        if (currentView === 'login') {
+          switchView('picker');
+          return;
+        }
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(
+            {
+              type: 'AMUMS_CONFLUENCE_AUTH',
+              approved: false,
+              reason: 'cancelled',
+              message: lang === 'ar' ? 'تم إلغاء ربط حساب Confluence.' : 'Confluence sign-in was cancelled.',
+            },
+            window.location.origin
+          );
+          window.close();
+        } else if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      });
+
+      document.getElementById('continueBtn').addEventListener('click', async () => {
+        const pickerAlert = document.getElementById('pickerAlert');
+        const btn = document.getElementById('continueBtn');
+        const labelEl = document.getElementById('continueBtnLabel');
+
+        await oauthConfigPromise;
+
+        if (ctx.savedAuth) {
+          const isAr = lang === 'ar';
+          const idleText = labelEl.textContent;
+          showBanner(pickerAlert, '');
+          setButtonBusy(btn, labelEl, true, isAr ? 'جاري التحقق...' : 'Signing in...', idleText);
+
+          try {
+            const verifyBody =
+              ctx.savedAuth.mode === 'oauth'
+                ? {
+                    accessToken: ctx.savedAuth.accessToken,
+                    cloudId: ctx.savedAuth.cloudId,
+                    email: ctx.savedAuth.account?.email || ctx.savedAuth.email || '',
+                  }
+                : {
+                    email: ctx.savedAuth.email,
+                    apiToken: ctx.savedAuth.apiToken,
+                  };
+
+            const data = await verifyCredentials(verifyBody);
+            const okMsg = isAr
+              ? `تم الاتصال بحساب: ${data.account?.displayName || verifyBody.email}`
+              : `Connected as ${data.account?.displayName || verifyBody.email}`;
+            showBanner(pickerAlert, okMsg, 'success');
+
+            notifyOpenerAndFinish({
+              type: 'AMUMS_CONFLUENCE_AUTH',
+              approved: true,
+              mode: ctx.savedAuth.mode || 'token',
+              email: ctx.savedAuth.email || data.account?.email || '',
+              apiToken: ctx.savedAuth.apiToken || '',
+              accessToken: ctx.savedAuth.accessToken || '',
+              cloudId: ctx.savedAuth.cloudId || '',
+              siteUrl,
+              remember: true,
+              account: data.account || ctx.savedAuth.account,
+            });
+          } catch (err) {
+            if (oauthConfigured && ctx.savedAuth.mode === 'oauth') {
+              launchOAuthFlow();
+              return;
+            }
+            setButtonBusy(btn, labelEl, false, '', idleText);
+            showBanner(pickerAlert, err.message, 'error');
+          }
+          return;
+        }
+
+        if (oauthConfigured) {
+          launchOAuthFlow();
+          return;
+        }
+
+        const suggestedEmail = ctx.portalUser.email || '';
+        switchView('login', suggestedEmail);
+      });
+
+      document.getElementById('anotherAccountBtn').addEventListener('click', async () => {
+        await oauthConfigPromise;
+        if (oauthConfigured) {
+          launchOAuthFlow();
+          return;
+        }
+        switchView('login', '');
+      });
+
+      document.getElementById('oauthAltBtn').addEventListener('click', () => {
+        launchOAuthFlow();
+      });
+
+      document.getElementById('toggleTokenBtn').addEventListener('click', function () {
+        const input = document.getElementById('cfToken');
+        const icon = this.querySelector('i');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.className = 'fas fa-eye-slash';
+        } else {
+          input.type = 'password';
+          icon.className = 'fas fa-eye';
+        }
+      });
+
+      document.getElementById('denyBtn').addEventListener('click', () => {
+        if (window.opener && !window.opener.closed) {
+          window.opener.postMessage(
+            {
+              type: 'AMUMS_CONFLUENCE_AUTH',
+              approved: false,
+              reason: 'denied',
+              message: lang === 'ar' ? 'تم إلغاء ربط حساب Confluence.' : 'Confluence sign-in was cancelled.',
+            },
+            window.location.origin
+          );
+          window.close();
+        } else {
+          switchView('picker');
+        }
+      });
+
+      document.getElementById('consentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isAr = lang === 'ar';
+        const email = document.getElementById('cfEmail').value.trim();
+        const apiToken = document.getElementById('cfToken').value.trim();
+        const remember = document.getElementById('cfRemember').checked;
+        const loginAlert = document.getElementById('loginAlert');
+        const approveBtn = document.getElementById('approveBtn');
+        const approveLabel = document.getElementById('lblApprove');
+        const idleText = isAr ? 'متابعة ومزامنة' : 'Continue & Sync';
+
+        if (!email || !apiToken) {
+          showBanner(
+            loginAlert,
+            isAr
+              ? 'يرجى إدخال البريد الإلكتروني وكلمة المرور.'
+              : 'Please enter your Atlassian email and password.',
+            'error'
+          );
+          return;
+        }
+
+        showBanner(loginAlert, '');
+        setButtonBusy(approveBtn, approveLabel, true, isAr ? 'جاري التحقق...' : 'Verifying...', idleText);
+
+        try {
+          const data = await verifyCredentials({ email, apiToken });
+          const okMsg = isAr
+            ? `تم التحقق بنجاح: ${data.account?.displayName || email}`
+            : `Signed in as ${data.account?.displayName || email}`;
+          showBanner(loginAlert, okMsg, 'success');
+
+          notifyOpenerAndFinish({
+            type: 'AMUMS_CONFLUENCE_AUTH',
+            approved: true,
+            mode: 'token',
+            email,
+            apiToken,
+            siteUrl,
+            remember,
+            account: data.account || { displayName: email, email },
+          });
+        } catch (err) {
+          showBanner(loginAlert, err.message, 'error');
+          setButtonBusy(approveBtn, approveLabel, false, '', idleText);
+        }
+      });
+
+      applyTexts();
+
+      oauthConfigPromise.then(cfg => {
+        if (cfg) applyTexts();
+      });
+    })();
+  </script>
+</body>
+</html>
