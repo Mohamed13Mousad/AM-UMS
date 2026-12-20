@@ -552,7 +552,7 @@
       <section id="stepLogin" class="hidden">
         <h1 class="hero-title" id="loginTitle">Sign in to Atlassian</h1>
         <p class="hero-subtitle" id="loginSubtitle">
-          Enter your Atlassian email and password to sync Release Notes.
+          Enter your Atlassian email and API token to sync Release Notes.
         </p>
 
         <form id="consentForm" novalidate>
@@ -570,7 +570,7 @@
             </div>
 
             <div class="field-group">
-              <label for="cfToken" id="lblToken">Password</label>
+              <label for="cfToken" id="lblToken">Atlassian API Token</label>
               <div class="input-wrap">
                 <input
                   type="password"
@@ -578,14 +578,14 @@
                   class="dark-input with-toggle"
                   placeholder="••••••••"
                   required
-                  autocomplete="current-password"
+                  autocomplete="off"
                 />
-                <button type="button" class="toggle-token-btn" id="toggleTokenBtn" aria-label="Show password">
+                <button type="button" class="toggle-token-btn" id="toggleTokenBtn" aria-label="Show API token">
                   <i class="fas fa-eye"></i>
                 </button>
               </div>
               <div class="field-helper">
-                <span id="tokenHint">Isolated to your own AM-UMS account.</span>
+                <span id="tokenHint">Do not use your account password. Create an Atlassian API Token.</span>
               </div>
             </div>
 
@@ -640,9 +640,14 @@
             try { siteHost = new URL(siteUrl).host; } catch {}
           }
           if (cfg.spaceKey) spaceKey = cfg.spaceKey;
+          applyTexts();
           return cfg;
         })
-        .catch(() => null);
+        .catch(() => {
+          oauthConfigured = false;
+          applyTexts();
+          return null;
+        });
 
       function getInitials(nameOrEmail) {
         const clean = String(nameOrEmail || '').trim();
@@ -784,16 +789,16 @@
 
           document.getElementById('continueBtnLabel').textContent = hasSaved
             ? 'متابعة'
-            : (oauthConfigured ? 'المتابعة عبر Atlassian' : 'متابعة');
+            : (oauthConfigured ? 'المتابعة عبر Atlassian' : 'المتابعة برمز Atlassian API');
           document.getElementById('anotherAccountLabel').textContent = 'تسجيل الدخول بحساب آخر';
           document.getElementById('backToPortalLink').textContent = 'العودة إلى AM-UMS';
 
           document.getElementById('loginTitle').textContent = 'تسجيل الدخول إلى Atlassian';
           document.getElementById('loginSubtitle').textContent =
-            `أدخل بريدك الإلكتروني في Atlassian وكلمة المرور للمزامنة من ${siteHost}.`;
+            `أدخل بريدك الإلكتروني في Atlassian ورمز API للمزامنة من ${siteHost}.`;
           document.getElementById('lblEmail').textContent = 'البريد الإلكتروني في Atlassian';
-          document.getElementById('lblToken').textContent = 'كلمة المرور';
-          document.getElementById('tokenHint').textContent = 'يُحفظ لحسابك الشخصي في AM-UMS فقط.';
+          document.getElementById('lblToken').textContent = 'رمز Atlassian API';
+          document.getElementById('tokenHint').textContent = 'لا تستخدم كلمة مرور حسابك. أنشئ رمز API من Atlassian ولا يُحفظ إلا لحسابك في AM-UMS.';
           document.getElementById('lblRemember').textContent = 'تذكر هذا الحساب على هذا المتصفح';
           document.getElementById('lblApprove').textContent = 'متابعة ومزامنة';
           document.getElementById('lblDeny').textContent = 'إلغاء';
@@ -809,16 +814,16 @@
 
           document.getElementById('continueBtnLabel').textContent = hasSaved
             ? 'Continue'
-            : (oauthConfigured ? 'Continue with Atlassian' : 'Continue');
+            : (oauthConfigured ? 'Continue with Atlassian' : 'Continue with Atlassian API Token');
           document.getElementById('anotherAccountLabel').textContent = 'Log in to another account';
           document.getElementById('backToPortalLink').textContent = 'Return to AM-UMS';
 
           document.getElementById('loginTitle').textContent = 'Sign in to Atlassian';
           document.getElementById('loginSubtitle').textContent =
-            `Enter your Atlassian email and password to sync Release Notes from ${siteHost}.`;
+            `Enter your Atlassian email and API token to sync Release Notes from ${siteHost}.`;
           document.getElementById('lblEmail').textContent = 'Atlassian Email';
-          document.getElementById('lblToken').textContent = 'Password';
-          document.getElementById('tokenHint').textContent = 'Isolated to your own AM-UMS account.';
+          document.getElementById('lblToken').textContent = 'Atlassian API Token';
+          document.getElementById('tokenHint').textContent = 'Do not use your account password. Create an Atlassian API token; it is isolated to your AM-UMS account.';
           document.getElementById('lblRemember').textContent = 'Keep me signed in on this browser';
           document.getElementById('lblApprove').textContent = 'Continue & Sync';
           document.getElementById('lblDeny').textContent = 'Cancel';
@@ -1068,8 +1073,8 @@
           showBanner(
             loginAlert,
             isAr
-              ? 'يرجى إدخال البريد الإلكتروني وكلمة المرور.'
-              : 'Please enter your Atlassian email and password.',
+              ? 'يرجى إدخال البريد الإلكتروني ورمز Atlassian API.'
+              : 'Please enter your Atlassian email and API token.',
             'error'
           );
           return;
