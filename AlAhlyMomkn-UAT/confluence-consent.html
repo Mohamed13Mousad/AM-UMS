@@ -498,7 +498,7 @@
         <div class="top-meta-actions">
           <span class="site-chip">
             <i class="fas fa-globe" style="font-size: 11px;"></i>
-            <span id="siteHost">momkn.atlassian.net</span>
+            <span id="siteHost">Atlassian site</span>
           </span>
           <button type="button" class="lang-pill" id="langSwitchBtn">العربية</button>
         </div>
@@ -519,7 +519,7 @@
             </svg>
           </div>
           <div class="account-info">
-            <div class="account-primary" id="cardPrimary">momkn.atlassian.net</div>
+            <div class="account-primary" id="cardPrimary">Choose your Atlassian site</div>
             <div class="account-secondary" id="cardSecondary">AM-UMS • Release Notes Sync</div>
           </div>
           <div class="avatar-wrap">
@@ -570,6 +570,22 @@
             </div>
 
             <div class="field-group">
+              <label for="cfSiteUrl" id="lblSiteUrl">Atlassian site URL</label>
+              <input
+                type="url"
+                id="cfSiteUrl"
+                class="dark-input"
+                placeholder="https://your-site.atlassian.net"
+                required
+                autocomplete="url"
+                inputmode="url"
+              />
+              <div class="field-helper">
+                <span id="siteUrlHint">Paste the Jira or Confluence site URL where this account has access.</span>
+              </div>
+            </div>
+
+            <div class="field-group">
               <label for="cfToken" id="lblToken">Atlassian API Token</label>
               <div class="input-wrap">
                 <input
@@ -613,7 +629,7 @@
       </section>
 
       <p class="footer-note" id="footerNote">
-        Read-only access to Confluence Release Notes (Space PH) • Never shared with other users
+        Read-only access to Confluence Release Notes in spaces available to your account • Never shared with other users
       </p>
     </div>
   </main>
@@ -624,9 +640,8 @@
       let lang = params.get('lang') || localStorage.getItem('portal_language') || 'en';
       if (lang !== 'ar') lang = 'en';
 
-      let siteUrl = params.get('siteUrl') || 'https://momkn.atlassian.net';
-      let siteHost = 'momkn.atlassian.net';
-      let spaceKey = 'PH';
+      let siteUrl = params.get('siteUrl') || '';
+      let siteHost = 'your-site.atlassian.net';
       let oauthConfigured = false;
       let currentView = 'picker';
 
@@ -635,11 +650,6 @@
         .then(cfg => {
           if (!cfg) return null;
           oauthConfigured = Boolean(cfg.oauthConfigured);
-          if (cfg.siteUrl) {
-            siteUrl = cfg.siteUrl;
-            try { siteHost = new URL(siteUrl).host; } catch {}
-          }
-          if (cfg.spaceKey) spaceKey = cfg.spaceKey;
           applyTexts();
           return cfg;
         })
@@ -785,11 +795,11 @@
           document.getElementById('pickerTitle').textContent = 'المتابعة باستخدام حساب Atlassian';
           document.getElementById('pickerSubtitle').textContent = hasSaved
             ? `وجدنا حساباً مرتبطاً بجلستك السابقة على ${siteHost}. تابع لمزامنة ملاحظات الإصدار مع AM-UMS.`
-            : `اربط حسابك في Atlassian لمزامنة ملاحظات الإصدار من ${siteHost} إلى نظام AM-UMS.`;
+            : 'اربط موقع Atlassian الذي تملك عليه صلاحية Confluence لمزامنة ملاحظات الإصدار إلى AM-UMS.';
 
           document.getElementById('continueBtnLabel').textContent = hasSaved
             ? 'متابعة'
-            : (oauthConfigured ? 'المتابعة عبر Atlassian' : 'المتابعة برمز Atlassian API');
+            : 'المتابعة برمز Atlassian API';
           document.getElementById('anotherAccountLabel').textContent = 'تسجيل الدخول بحساب آخر';
           document.getElementById('backToPortalLink').textContent = 'العودة إلى AM-UMS';
 
@@ -797,24 +807,26 @@
           document.getElementById('loginSubtitle').textContent =
             `أدخل بريدك الإلكتروني في Atlassian ورمز API للمزامنة من ${siteHost}.`;
           document.getElementById('lblEmail').textContent = 'البريد الإلكتروني في Atlassian';
+          document.getElementById('lblSiteUrl').textContent = 'رابط موقع Atlassian';
+          document.getElementById('siteUrlHint').textContent = 'الصق رابط Jira أو Confluence الذي يملك هذا الحساب صلاحية الوصول إليه.';
           document.getElementById('lblToken').textContent = 'رمز Atlassian API';
           document.getElementById('tokenHint').textContent = 'لا تستخدم كلمة مرور حسابك. أنشئ رمز API من Atlassian ولا يُحفظ إلا لحسابك في AM-UMS.';
           document.getElementById('lblRemember').textContent = 'تذكر هذا الحساب على هذا المتصفح';
           document.getElementById('lblApprove').textContent = 'متابعة ومزامنة';
           document.getElementById('lblDeny').textContent = 'إلغاء';
           document.getElementById('oauthAltBtn').textContent = 'أو المتابعة عبر Atlassian OAuth';
-          document.getElementById('footerNote').textContent =
-            `صلاحية قراءة فقط لملاحظات الإصدار (مساحة ${spaceKey}) • مخصص لحسابك فقط`;
+            document.getElementById('footerNote').textContent =
+              'صلاحية قراءة فقط لملاحظات الإصدار في المساحات المتاحة لحسابك • مخصص لحسابك فقط';
         } else {
           document.title = 'AM-UMS — Continue with Atlassian';
           document.getElementById('pickerTitle').textContent = 'Continue with your Atlassian account';
           document.getElementById('pickerSubtitle').textContent = hasSaved
             ? `We found an account from your recent Confluence session on ${siteHost}. Continue to sync Release Notes.`
-            : `Connect your Atlassian account to sync Release Notes from ${siteHost} with AM-UMS.`;
+            : 'Connect an Atlassian site where your account has Confluence access to sync Release Notes with AM-UMS.';
 
           document.getElementById('continueBtnLabel').textContent = hasSaved
             ? 'Continue'
-            : (oauthConfigured ? 'Continue with Atlassian' : 'Continue with Atlassian API Token');
+            : 'Continue with Atlassian API Token';
           document.getElementById('anotherAccountLabel').textContent = 'Log in to another account';
           document.getElementById('backToPortalLink').textContent = 'Return to AM-UMS';
 
@@ -822,6 +834,8 @@
           document.getElementById('loginSubtitle').textContent =
             `Enter your Atlassian email and API token to sync Release Notes from ${siteHost}.`;
           document.getElementById('lblEmail').textContent = 'Atlassian Email';
+          document.getElementById('lblSiteUrl').textContent = 'Atlassian site URL';
+          document.getElementById('siteUrlHint').textContent = 'Paste the Jira or Confluence site URL where this account has access.';
           document.getElementById('lblToken').textContent = 'Atlassian API Token';
           document.getElementById('tokenHint').textContent = 'Do not use your account password. Create an Atlassian API token; it is isolated to your AM-UMS account.';
           document.getElementById('lblRemember').textContent = 'Keep me signed in on this browser';
@@ -829,7 +843,7 @@
           document.getElementById('lblDeny').textContent = 'Cancel';
           document.getElementById('oauthAltBtn').textContent = 'Sign in with Atlassian OAuth instead';
           document.getElementById('footerNote').textContent =
-            `Read-only access to Release Notes (Space ${spaceKey}) • Never shared with other users`;
+            'Read-only access to Release Notes in spaces available to your account • Never shared with other users';
         }
 
         document.getElementById('oauthAltWrap').classList.toggle('hidden', !oauthConfigured);
@@ -845,13 +859,16 @@
 
         if (view === 'login') {
           const emailInput = document.getElementById('cfEmail');
+          const siteUrlInput = document.getElementById('cfSiteUrl');
           const tokenInput = document.getElementById('cfToken');
           if (typeof prefillEmail === 'string') {
             emailInput.value = prefillEmail;
           }
+          siteUrlInput.value = ctx.savedAuth?.siteUrl || siteUrl || '';
           tokenInput.value = '';
           setTimeout(() => {
             if (!emailInput.value) emailInput.focus();
+            else if (!siteUrlInput.value) siteUrlInput.focus();
             else tokenInput.focus();
           }, 50);
         }
@@ -869,10 +886,10 @@
             const stored = JSON.stringify({
               mode: payload.mode || 'token',
               email: payload.email || '',
+              siteUrl: payload.siteUrl || siteUrl,
               apiToken: payload.apiToken || '',
               accessToken: payload.accessToken || '',
               cloudId: payload.cloudId || '',
-              siteUrl,
               account: payload.account || {},
               remember: Boolean(payload.remember),
               connectedAt: new Date().toISOString(),
@@ -976,6 +993,7 @@
                 : {
                     email: ctx.savedAuth.email,
                     apiToken: ctx.savedAuth.apiToken,
+                    siteUrl: ctx.savedAuth.siteUrl || siteUrl,
                   };
 
             const data = await verifyCredentials(verifyBody);
@@ -989,6 +1007,7 @@
               approved: true,
               mode: ctx.savedAuth.mode || 'token',
               email: ctx.savedAuth.email || data.account?.email || '',
+              siteUrl: ctx.savedAuth.siteUrl || siteUrl,
               apiToken: ctx.savedAuth.apiToken || '',
               accessToken: ctx.savedAuth.accessToken || '',
               cloudId: ctx.savedAuth.cloudId || '',
@@ -1007,21 +1026,12 @@
           return;
         }
 
-        if (oauthConfigured) {
-          launchOAuthFlow();
-          return;
-        }
-
         const suggestedEmail = ctx.portalUser.email || '';
         switchView('login', suggestedEmail);
       });
 
       document.getElementById('anotherAccountBtn').addEventListener('click', async () => {
         await oauthConfigPromise;
-        if (oauthConfigured) {
-          launchOAuthFlow();
-          return;
-        }
         switchView('login', '');
       });
 
@@ -1062,12 +1072,40 @@
         e.preventDefault();
         const isAr = lang === 'ar';
         const email = document.getElementById('cfEmail').value.trim();
+        const enteredSiteUrl = document.getElementById('cfSiteUrl').value.trim();
         const apiToken = document.getElementById('cfToken').value.trim();
         const remember = document.getElementById('cfRemember').checked;
         const loginAlert = document.getElementById('loginAlert');
         const approveBtn = document.getElementById('approveBtn');
         const approveLabel = document.getElementById('lblApprove');
         const idleText = isAr ? 'متابعة ومزامنة' : 'Continue & Sync';
+
+        let normalizedSiteUrl;
+        try {
+          const parsedSiteUrl = new URL(enteredSiteUrl);
+          if (
+            parsedSiteUrl.protocol !== 'https:' ||
+            !/^[a-z0-9-]+\.atlassian\.net$/i.test(parsedSiteUrl.hostname) ||
+            parsedSiteUrl.username ||
+            parsedSiteUrl.password ||
+            (parsedSiteUrl.port && parsedSiteUrl.port !== '443')
+          ) {
+            throw new Error('invalid site');
+          }
+          normalizedSiteUrl = parsedSiteUrl.origin;
+        } catch {
+          showBanner(
+            loginAlert,
+            isAr
+              ? 'أدخل رابط موقع Atlassian صالحًا مثل https://your-site.atlassian.net.'
+              : 'Enter a valid Atlassian site URL such as https://your-site.atlassian.net.',
+            'error'
+          );
+          return;
+        }
+        siteUrl = normalizedSiteUrl;
+        siteHost = new URL(normalizedSiteUrl).host;
+        applyTexts();
 
         if (!email || !apiToken) {
           showBanner(
@@ -1084,7 +1122,7 @@
         setButtonBusy(approveBtn, approveLabel, true, isAr ? 'جاري التحقق...' : 'Verifying...', idleText);
 
         try {
-          const data = await verifyCredentials({ email, apiToken });
+          const data = await verifyCredentials({ email, apiToken, siteUrl: normalizedSiteUrl });
           const okMsg = isAr
             ? `تم التحقق بنجاح: ${data.account?.displayName || email}`
             : `Signed in as ${data.account?.displayName || email}`;
@@ -1096,7 +1134,7 @@
             mode: 'token',
             email,
             apiToken,
-            siteUrl,
+            siteUrl: normalizedSiteUrl,
             remember,
             account: data.account || { displayName: email, email },
           });

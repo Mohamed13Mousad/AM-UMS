@@ -57,8 +57,31 @@ function storageHtmlToText(html) {
     .trim();
 }
 
-function getSiteBase(env) {
-  return String(env?.CONFLUENCE_BASE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
+function getSiteBase(env, requestedSiteUrl = '') {
+  if (!requestedSiteUrl) {
+    return String(env?.CONFLUENCE_BASE_URL || DEFAULT_SITE_URL).trim().replace(/\/+$/, '');
+  }
+  const raw = String(requestedSiteUrl).trim();
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    const err = new Error('Enter a valid Atlassian site URL, such as https://your-site.atlassian.net.');
+    err.status = 400;
+    throw err;
+  }
+  if (
+    parsed.protocol !== 'https:' ||
+    !/^[a-z0-9-]+\.atlassian\.net$/i.test(parsed.hostname) ||
+    parsed.username ||
+    parsed.password ||
+    (parsed.port && parsed.port !== '443')
+  ) {
+    const err = new Error('Use an HTTPS Atlassian site URL, such as https://your-site.atlassian.net.');
+    err.status = 400;
+    throw err;
+  }
+  return parsed.origin;
 }
 
 function getSpaceKey(env) {
@@ -71,10 +94,10 @@ function isOAuthConfigured(env) {
 }
 
 function buildAuthContext(body, env) {
-  const siteBase = getSiteBase(env);
   const accessToken = String(body?.accessToken || '').trim();
   const cloudId = String(body?.cloudId || '').replace(/[^A-Za-z0-9_-]/g, '');
   if (accessToken && cloudId) {
+    const siteBase = getSiteBase(env);
     return {
       mode: 'oauth',
       apiRoot: `https://api.atlassian.com/ex/confluence/${cloudId}`,
@@ -90,6 +113,7 @@ function buildAuthContext(body, env) {
   const email = String(body?.email || '').trim();
   const apiToken = String(body?.apiToken || '').trim();
   if (email && apiToken) {
+    const siteBase = getSiteBase(env, body?.siteUrl);
     return {
       mode: 'token',
       apiRoot: siteBase,
@@ -130,7 +154,12 @@ export async function handleVerify(request, env) {
     return jsonResponse({ success: false, message: 'Invalid JSON request body' }, 400);
   }
 
-  const auth = buildAuthContext(body, env);
+  let auth;
+  try {
+    auth = buildAuthContext(body, env);
+  } catch (err) {
+    return jsonResponse({ success: false, code: 'INVALID_SITE_URL', message: err.message }, err.status || 400);
+  }
   if (!auth) {
     return jsonResponse(
       { success: false, code: 'AUTH_REQUIRED', message: 'Atlassian email and personal API token are required.' },
@@ -175,7 +204,12 @@ export async function handleSync(request, env) {
     return jsonResponse({ success: false, message: 'Invalid JSON request body' }, 400);
   }
 
-  const auth = buildAuthContext(body, env);
+  let auth;
+  try {
+    auth = buildAuthContext(body, env);
+  } catch (err) {
+    return jsonResponse({ success: false, code: 'INVALID_SITE_URL', message: err.message }, err.status || 400);
+  }
   if (!auth) {
     return jsonResponse(
       {
@@ -187,8 +221,7 @@ export async function handleSync(request, env) {
     );
   }
 
-  const spaceKey = getSpaceKey(env);
-  const cql = `space = "${spaceKey}" AND type = page AND title ~ "Release"`;
+  const cql = 'type = page AND title ~ "Release"';
 
   try {
     const currentUser = await fetchConfluenceJson(`${auth.apiRoot}/wiki/rest/api/user/current`, auth.headers);
@@ -221,15 +254,20 @@ export async function handleSync(request, env) {
         const content = storageHtmlToText(full?.body?.storage?.value || '');
         const versionMatch = title.match(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{2}(?:\.\d+)?/i);
         const jiraIssues = [...new Set(content.match(/\b[A-Z][A-Z0-9]+-\d+\b/g) || [])].sort();
+        const pageId = String(full?.id || item.id);
+        const pageUrl = full?._links?.webui || item?._links?.webui;
 
         releases.push({
-          id: String(full?.id || item.id),
+          id: pageId,
           title,
           version: versionMatch ? versionMatch[0] : '',
           status: 'Released',
           content,
           jiraIssues,
-          url: `${auth.siteBase}/wiki/spaces/${spaceKey}/pages/${encodeURIComponent(String(full?.id || item.id))}`,
+          url: pageUrl
+            ? new URL(pageUrl, auth.siteBase).toString()
+            : `${auth.siteBase}/wiki/pages/${encodeURIComponent(pageId)}`,
+          siteUrl: auth.siteBase,
           updatedAt: full?.version?.when || '',
         });
       }

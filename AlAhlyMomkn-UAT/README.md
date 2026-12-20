@@ -175,13 +175,11 @@ AlAhlyMomkn-UAT/
 - **Keyboard**: Press Escape to close any modal
 
 
-## Atlassian one-click sign-in (OAuth 2.0 3LO)
-The Sync button already calls `/api/confluence/oauth/start`. When OAuth is configured it redirects to Atlassian's real sign-in/consent screen. The old API-token form is no longer used as a fallback: an unconfigured environment displays an explicit setup message instead.
+## Atlassian sign-in and Release Notes sync
+Release Notes sync supports an Atlassian API token for any Atlassian site where the account has Confluence access. Enter the account email, API token, and site URL (for example `https://your-site.atlassian.net`). The sync searches Release Notes across spaces the account can access. Account passwords are not accepted by Atlassian's API.
 
-1. In Atlassian Developer Console, create an OAuth 2.0 (3LO) app and enable Confluence and Jira APIs with the read scopes used in `functions/_shared/confluence.js`.
+OAuth 2.0 (3LO) remains an optional sign-in alternative:
+
+1. In Atlassian Developer Console, create an OAuth 2.0 (3LO) app and enable the Confluence read scopes used in `functions/_shared/confluence.js`.
 2. Register the exact callback URL: `https://YOUR-DEPLOYED-HOST/api/confluence/oauth/callback`.
 3. Set Cloudflare Worker secrets `ATLASSIAN_CLIENT_ID` and `ATLASSIAN_CLIENT_SECRET`; never put the secret in client-side JS or commit it.
-4. Deploy and test the flow with an authorized account. Existing Jira browser login may streamline Atlassian login, but user consent can still be required.
-5. Verify the Jira API read scope is granted. Additional work is required to enrich every Confluence release with live Jira statuses.
-
-The flow cannot be tested against real Atlassian without the registered app, secrets and deployed callback.

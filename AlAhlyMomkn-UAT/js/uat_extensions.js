@@ -110,9 +110,17 @@ function renderReleaseDetails(release) {
     return;
   }
 
-  const jiraChips = Array.isArray(release.jiraIssues) && release.jiraIssues.length
+  let jiraBase = '';
+  try {
+    const site = new URL(release.siteUrl || release.url);
+    if (site.protocol === 'https:' && /^[a-z0-9-]+\.atlassian\.net$/i.test(site.hostname)) {
+      jiraBase = site.origin;
+    }
+  } catch {}
+
+  const jiraChips = jiraBase && Array.isArray(release.jiraIssues) && release.jiraIssues.length
     ? `<div class="rn-jira-list">${release.jiraIssues.map(issue =>
-        `<a class="rn-jira-chip" href="https://momkn.atlassian.net/browse/${encodeURIComponent(issue)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-jira"></i> ${esc(issue)}</a>`
+        `<a class="rn-jira-chip" href="${esc(jiraBase)}/browse/${encodeURIComponent(issue)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-jira"></i> ${esc(issue)}</a>`
       ).join('')}</div>`
     : '';
 
@@ -490,7 +498,7 @@ async function syncConfluenceWithAuth(auth) {
   try {
     const payload = auth.mode === 'oauth'
       ? { accessToken: auth.accessToken, cloudId: auth.cloudId, email: auth.account?.email || '' }
-      : { email: auth.email, apiToken: auth.apiToken };
+      : { email: auth.email, apiToken: auth.apiToken, siteUrl: auth.siteUrl };
 
     const res = await fetch('/api/confluence/sync', {
       method: 'POST',
