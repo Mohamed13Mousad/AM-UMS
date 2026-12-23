@@ -1,0 +1,17 @@
+node_modules/
+.git/
+.github/
+src/
+functions/
+backend/
+database/
+tests/
+.wrangler/
+*.md
+*.json
+*.jsonc
+*.ps1
+*.bat
+*.py
+*.vbs
+docker-compose.yml
